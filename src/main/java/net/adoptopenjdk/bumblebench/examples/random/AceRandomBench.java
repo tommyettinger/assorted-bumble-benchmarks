@@ -54,27 +54,33 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * HotSpot Java 8 (BellSoft):
  * <br>
- *
+ * AceRandomBench score: 1269924096.000000 (1.270G 2096.2%)
+ *            uncertainty:   0.1%
  * <br>
  * HotSpot Java 17 (BellSoft):
  * <br>
- *
+ * AceRandomBench score: 2963813376.000000 (2.964G 2181.0%)
+ *            uncertainty:   0.0%
  * <br>
  * HotSpot Java 21 (BellSoft):
  * <br>
- *
+ * AceRandomBench score: 2981523200.000000 (2.982G 2181.6%)
+ *            uncertainty:   0.1%
  * <br>
  * HotSpot Java 25 (BellSoft):
  * <br>
- *
+ * AceRandomBench score: 2954189312.000000 (2.954G 2180.6%)
+ *            uncertainty:   0.2%
  * <br>
  * GraalVM Java 25 (CE):
  * <br>
- *
+ * AceRandomBench score: 3573633536.000000 (3.574G 2199.7%)
+ *            uncertainty:   0.1%
  * <br>
  * HotSpot Java 27 (BellSoft):
  * <br>
- *
+ * AceRandomBench score: 2137321088.000000 (2.137G 2148.3%)
+ *            uncertainty:   0.0%
  */
 public final class AceRandomBench extends MicroBench {
 
