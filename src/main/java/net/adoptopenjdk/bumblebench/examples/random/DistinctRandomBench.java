@@ -39,6 +39,32 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * DistinctRandomBench score: 1597137664.000000 (1.597G 2119.1%)
  *                 uncertainty:   0.1%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ *
  */
 public final class DistinctRandomBench extends MicroBench {
 

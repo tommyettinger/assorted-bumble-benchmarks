@@ -49,6 +49,32 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * AceRandomBench score: 2550781440.000000 (2.551G 2166.0%)
  *            uncertainty:   0.2%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ *
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ *
  */
 public final class AceRandomBench extends MicroBench {
 
@@ -58,20 +84,6 @@ public final class AceRandomBench extends MicroBench {
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
-	}
-
-	/**
-	 * Optionally implemented by subclasses and called at the end of a run to verify
-	 * whether the run was correct or not. Defaults to true. If false, an ERROR message
-	 * is printed instead of the final score. Implementing methods may output their own
-	 * error message(s) as well.
-	 */
-	@Override
-	protected boolean verify() {
-		System.out.println("Final sum was: ");
-		System.out.println(sum);
-		System.out.println();
-		return super.verify();
 	}
 }
 
