@@ -59,6 +59,38 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * Xoshiro256MX3RandomBench score: 554309760.000000 (554.3M 2013.3%)
  *                      uncertainty:   0.4%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 846698432.000000 (846.7M 2055.7%)
+ *                      uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 1013817920.000000 (1.014G 2073.7%)
+ *                      uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 959520384.000000 (959.5M 2068.2%)
+ *                      uncertainty:   0.1%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 885894464.000000 (885.9M 2060.2%)
+ *                      uncertainty:   0.1%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 1013006912.000000 (1.013G 2073.6%)
+ *                      uncertainty:   0.1%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * Xoshiro256MX3RandomBench score: 989103296.000000 (989.1M 2071.2%)
+ *                      uncertainty:   0.1%
  */
 public final class Xoshiro256MX3RandomBench extends MicroBench {
 
