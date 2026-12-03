@@ -44,39 +44,38 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * HotSpot Java 8 (BellSoft):
  * <br>
- * ThrooshRandomBench score: 1260085632.000000 (1.260G 2095.4%)
- *                uncertainty:   1.4%
+ * ThrooshRandomBench score: 1613261056.000000 (1.613G 2120.2%)
+ *                uncertainty:   0.1%
  * <br>
  * HotSpot Java 17 (BellSoft):
  * <br>
- * ThrooshRandomBench score: 2368408576.000000 (2.368G 2158.5%)
- *                uncertainty:   2.1%
+ * ThrooshRandomBench score: 2461766400.000000 (2.462G 2162.4%)
+ *                uncertainty:   0.0%
  * <br>
  * HotSpot Java 21 (BellSoft):
  * <br>
- * ThrooshRandomBench score: 2524168960.000000 (2.524G 2164.9%)
+ * ThrooshRandomBench score: 2419123712.000000 (2.419G 2160.7%)
  *                uncertainty:   0.0%
  * <br>
  * HotSpot Java 25 (BellSoft):
  * <br>
- * ThrooshRandomBench score: 2467013120.000000 (2.467G 2162.6%)
- *                uncertainty:   0.1%
+ * ThrooshRandomBench score: 2470624000.000000 (2.471G 2162.8%)
+ *                uncertainty:   0.9%
  * <br>
  * GraalVM Java 25 (CE):
  * <br>
- * ThrooshRandomBench score: 2561803520.000000 (2.562G 2166.4%)
+ * ThrooshRandomBench score: 2555279104.000000 (2.555G 2166.1%)
  *                uncertainty:   0.0%
  * <br>
  * HotSpot Java 27 (BellSoft):
  * <br>
- * ThrooshRandomBench score: 2406655488.000000 (2.407G 2160.2%)
- *                uncertainty:   0.1%
+ * ThrooshRandomBench score: 2454594560.000000 (2.455G 2162.1%)
+ *                uncertainty:   0.0%
  */
 public final class ThrooshRandomBench extends MicroBench {
-
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		ThrooshRandom rng = new ThrooshRandom(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
