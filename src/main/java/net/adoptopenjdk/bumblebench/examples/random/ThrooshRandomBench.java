@@ -39,6 +39,38 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * ThrooshRandomBench score: 1797725184.000000 (1.798G 2131.0%)
  *                uncertainty:   0.6%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * ThrooshRandomBench score: 1260085632.000000 (1.260G 2095.4%)
+ *                uncertainty:   1.4%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * ThrooshRandomBench score: 2368408576.000000 (2.368G 2158.5%)
+ *                uncertainty:   2.1%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * ThrooshRandomBench score: 2524168960.000000 (2.524G 2164.9%)
+ *                uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * ThrooshRandomBench score: 2467013120.000000 (2.467G 2162.6%)
+ *                uncertainty:   0.1%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * ThrooshRandomBench score: 2561803520.000000 (2.562G 2166.4%)
+ *                uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * ThrooshRandomBench score: 2406655488.000000 (2.407G 2160.2%)
+ *                uncertainty:   0.1%
  */
 public final class ThrooshRandomBench extends MicroBench {
 
