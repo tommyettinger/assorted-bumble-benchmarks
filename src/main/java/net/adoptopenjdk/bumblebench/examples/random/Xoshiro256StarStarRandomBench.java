@@ -78,10 +78,9 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  *                           uncertainty:   0.0%
  */
 public final class Xoshiro256StarStarRandomBench extends MicroBench {
-
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		Xoshiro256StarStarRandom rng = new Xoshiro256StarStarRandom(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
