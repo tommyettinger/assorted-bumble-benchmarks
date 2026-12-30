@@ -59,12 +59,43 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * LaceRandomBench score: 1838544640.000000 (1.839G 2133.2%)
  *             uncertainty:   1.0%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * LaceRandomBench score: 1273184128.000000 (1.273G 2096.5%)
+ *             uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * LaceRandomBench score: 2986622208.000000 (2.987G 2181.7%)
+ *             uncertainty:   4.3%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * LaceRandomBench score: 3111543808.000000 (3.112G 2185.8%)
+ *             uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * LaceRandomBench score: 2905212416.000000 (2.905G 2179.0%)
+ *             uncertainty:   0.0%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * LaceRandomBench score: 3990657024.000000 (3.991G 2210.7%)
+ *             uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * LaceRandomBench score: 2991332608.000000 (2.991G 2181.9%)
+ *             uncertainty:   0.0%
  */
 public final class LaceRandomBench extends MicroBench {
-
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		LaceRandom rng = new LaceRandom(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
