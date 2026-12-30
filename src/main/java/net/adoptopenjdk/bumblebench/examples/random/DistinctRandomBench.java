@@ -44,38 +44,39 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * HotSpot Java 8 (BellSoft):
  * <br>
- * DistinctRandomBench score: 1667087616.000000 (1.667G 2123.4%)
- *                 uncertainty:   0.0%
+ * DistinctRandomBench score: 1478849664.000000 (1.479G 2111.5%)
+ *                 uncertainty:   0.1%
  * <br>
  * HotSpot Java 17 (BellSoft):
  * <br>
- * DistinctRandomBench score: 1845164928.000000 (1.845G 2133.6%)
- *                 uncertainty:   0.0%
+ * DistinctRandomBench score: 1832497792.000000 (1.832G 2132.9%)
+ *                 uncertainty:   0.5%
  * <br>
  * HotSpot Java 21 (BellSoft):
  * <br>
- * DistinctRandomBench score: 1844520192.000000 (1.845G 2133.5%)
+ * DistinctRandomBench score: 1825178624.000000 (1.825G 2132.5%)
  *                 uncertainty:   0.2%
  * <br>
  * HotSpot Java 25 (BellSoft):
  * <br>
- * DistinctRandomBench score: 1512518912.000000 (1.513G 2113.7%)
- *                 uncertainty:   0.0%
+ * DistinctRandomBench score: 1649010432.000000 (1.649G 2122.3%)
+ *                 uncertainty:   0.1%
  * <br>
  * GraalVM Java 25 (CE):
  * <br>
- * DistinctRandomBench score: 1866389248.000000 (1.866G 2134.7%)
- *                 uncertainty:   0.0%
+ * DistinctRandomBench score: 1838391552.000000 (1.838G 2133.2%)
+ *                 uncertainty:   0.1%
  * <br>
  * HotSpot Java 27 (BellSoft):
  * <br>
- * Run never finishes; the benchmark freezes before the ballpark phase.
+ * DistinctRandomBench score: 1759124992.000000 (1.759G 2128.8%)
+ *                 uncertainty:   0.1%
  */
 public final class DistinctRandomBench extends MicroBench {
 
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		DistinctRandom rng = new DistinctRandom(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
