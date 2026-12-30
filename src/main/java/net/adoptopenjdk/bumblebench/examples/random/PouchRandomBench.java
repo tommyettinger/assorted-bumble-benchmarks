@@ -44,12 +44,43 @@ import net.adoptopenjdk.bumblebench.core.MicroBench;
  * <br>
  * PouchRandomBench score: 2186736640.000000 (2.187G 2150.6%)
  *              uncertainty:   0.5%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * PouchRandomBench score: 1271111808.000000 (1.271G 2096.3%)
+ *              uncertainty:   0.1%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * PouchRandomBench score: 2502440192.000000 (2.502G 2164.1%)
+ *              uncertainty:   0.1%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * PouchRandomBench score: 2507415296.000000 (2.507G 2164.3%)
+ *              uncertainty:   2.2%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * PouchRandomBench score: 2522875904.000000 (2.523G 2164.9%)
+ *              uncertainty:   0.0%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * PouchRandomBench score: 2560129024.000000 (2.560G 2166.3%)
+ *              uncertainty:   0.3%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * PouchRandomBench score: 2539338496.000000 (2.539G 2165.5%)
+ *              uncertainty:   0.0%
  */
 public final class PouchRandomBench extends MicroBench {
-
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
-		PouchRandom rng = new PouchRandom(0x12345678);
-		long sum = 0L;
+		com.github.tommyettinger.random.PouchRandom rng = new com.github.tommyettinger.random.PouchRandom(0x12345678);
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
