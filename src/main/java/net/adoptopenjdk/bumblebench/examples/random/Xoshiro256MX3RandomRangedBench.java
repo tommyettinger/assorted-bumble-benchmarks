@@ -18,48 +18,36 @@ import com.github.tommyettinger.random.Xoshiro256MX3Random;
 import net.adoptopenjdk.bumblebench.core.MicroBench;
 
 /**
- * Windows 10, 10th gen i7 mobile hexacore at 2.6 GHz:
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
  * <br>
- * HotSpot Java 8:
- * <br>
- * Xoshiro256MX3RandomRangedBench score: 450492128.000000 (450.5M 1992.6%)
- *                            uncertainty:   0.3%
- * <br>
- * OpenJ9 Java 15:
+ * HotSpot Java 8 (BellSoft):
  * <br>
  *
  * <br>
- * HotSpot Java 16 (AdoptOpenJDK):
- * <br>
- * Xoshiro256MX3RandomRangedBench score: 478047584.000000 (478.0M 1998.5%)
- *                            uncertainty:   0.5%
- * <br>
- * HotSpot Java 17 (Adoptium):
- * <br>
- * Xoshiro256MX3RandomRangedBench score: 476830560.000000 (476.8M 1998.3%)
- *                            uncertainty:   1.7%
- * <br>
- * GraalVM Java 17:
+ * HotSpot Java 17 (BellSoft):
  * <br>
  *
  * <br>
- * OpenJ9 Java 17 (Semeru):
+ * HotSpot Java 21 (BellSoft):
  * <br>
  *
  * <br>
- * HotSpot Java 18 (Adoptium):
+ * HotSpot Java 25 (BellSoft):
  * <br>
  *
  * <br>
- * HotSpot Java 19 (BellSoft):
+ * GraalVM Java 25 (CE):
+ * <br>
+ *
+ * <br>
+ * HotSpot Java 27 (BellSoft):
  * <br>
  *
  */
 public final class Xoshiro256MX3RandomRangedBench extends MicroBench {
-
+	private int sum = 0;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		Xoshiro256MX3Random rng = new Xoshiro256MX3Random(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextInt(256);
 		return numIterations;
