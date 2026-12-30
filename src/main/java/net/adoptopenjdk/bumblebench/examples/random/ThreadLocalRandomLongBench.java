@@ -60,12 +60,43 @@ import java.util.concurrent.ThreadLocalRandom;
  * <br>
  * ThreadLocalRandomLongBench score: 941379520.000000 (941.4M 2066.3%)
  *                        uncertainty:   0.7%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1372145408.000000 (1.372G 2104.0%)
+ *                        uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1581075840.000000 (1.581G 2118.1%)
+ *                        uncertainty:   0.7%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1581475328.000000 (1.581G 2118.2%)
+ *                        uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1616962048.000000 (1.617G 2120.4%)
+ *                        uncertainty:   0.1%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1480944640.000000 (1.481G 2111.6%)
+ *                        uncertainty:   0.7%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * ThreadLocalRandomLongBench score: 1615485568.000000 (1.615G 2120.3%)
+ *                        uncertainty:   0.1%
  */
 public final class ThreadLocalRandomLongBench extends MicroBench {
-
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
