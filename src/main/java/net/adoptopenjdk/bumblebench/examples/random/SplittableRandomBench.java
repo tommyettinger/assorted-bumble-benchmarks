@@ -35,12 +35,44 @@ import java.util.SplittableRandom;
  * <br>
  * SplittableRandomBench score: 1060040960.000000 (1.060G 2078.2%)
  *                   uncertainty:   0.4%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * SplittableRandomBench score: 1665389696.000000 (1.665G 2123.3%)
+ *                   uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * SplittableRandomBench score: 1943546368.000000 (1.944G 2138.8%)
+ *                   uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * SplittableRandomBench score: 1942821632.000000 (1.943G 2138.7%)
+ *                   uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * SplittableRandomBench score: 1633572992.000000 (1.634G 2121.4%)
+ *                   uncertainty:   0.1%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * SplittableRandomBench score: 1865504512.000000 (1.866G 2134.7%)
+ *                   uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * SplittableRandomBench score: 1764054528.000000 (1.764G 2129.1%)
+ *                   uncertainty:   0.0%
  */
 public final class SplittableRandomBench extends MicroBench {
 
+	private long sum = 0L;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		SplittableRandom rng = new SplittableRandom(0x12345678);
-		long sum = 0L;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextLong();
 		return numIterations;
