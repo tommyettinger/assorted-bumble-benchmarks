@@ -60,12 +60,43 @@ import java.util.concurrent.ThreadLocalRandom;
  * <br>
  * ThreadLocalRandomBench score: 1006814208.000000 (1.007G 2073.0%)
  *                   uncertainty:   0.6%
+ * <br>
+ * CachyOS, AMD RYZEN AI MAX+ 395 (32) at 5.19 GHz:
+ * <br>
+ * HotSpot Java 8 (BellSoft):
+ * <br>
+ * ThreadLocalRandomBench score: 1474406016.000000 (1.474G 2111.2%)
+ *                    uncertainty:   0.2%
+ * <br>
+ * HotSpot Java 17 (BellSoft):
+ * <br>
+ * ThreadLocalRandomBench score: 1692526720.000000 (1.693G 2124.9%)
+ *                    uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 21 (BellSoft):
+ * <br>
+ * ThreadLocalRandomBench score: 1693119232.000000 (1.693G 2125.0%)
+ *                    uncertainty:   0.0%
+ * <br>
+ * HotSpot Java 25 (BellSoft):
+ * <br>
+ * ThreadLocalRandomBench score: 1751561472.000000 (1.752G 2128.4%)
+ *                    uncertainty:   0.0%
+ * <br>
+ * GraalVM Java 25 (CE):
+ * <br>
+ * ThreadLocalRandomBench score: 1573467008.000000 (1.573G 2117.7%)
+ *                    uncertainty:   0.3%
+ * <br>
+ * HotSpot Java 27 (BellSoft):
+ * <br>
+ * ThreadLocalRandomBench score: 1752760960.000000 (1.753G 2128.4%)
+ *                    uncertainty:   0.0%
  */
 public final class ThreadLocalRandomBench extends MicroBench {
-
+	private int sum = 0;
 	protected long doBatch(long numIterations) throws InterruptedException {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
-		int sum = 0;
 		for (long i = 0; i < numIterations; i++)
 			sum += rng.nextInt();
 		return numIterations;
